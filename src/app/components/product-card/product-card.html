@@ -1,0 +1,21 @@
+<div class="card">
+
+  <div class="tag new" *ngIf="product.isNew">NEW</div>
+
+  <div class="image-box">
+    <img src="https://via.placeholder.com/300x350?text=Product" alt="Product Image" />
+  </div>
+
+  <h3 class="title">{{ product.title }}</h3>
+
+  <div class="rating">
+    ⭐⭐⭐⭐☆
+    <span class="rating-text">3.5/5</span>
+  </div>
+
+  <p class="price-box">
+    <span class="price">${{ product.price }}</span>
+  </p>
+
+  <button class="btn" (click)="addToCart()">Add to Cart</button>
+</div>

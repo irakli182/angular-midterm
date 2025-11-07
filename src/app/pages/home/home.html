@@ -1,0 +1,14 @@
+<div class="wrapper" >
+  <h2>Add Product</h2>
+
+  <input [(ngModel)]="newProduct.title" placeholder="Title" />
+
+  <input [(ngModel)]="newProduct.price" type="number" placeholder="Price" />
+
+  <button (click)="addProduct()">Add Product</button>
+
+  <h2>Products</h2>
+  <div class="grid">
+    <app-product-card *ngFor="let item of products" [product]="item"> </app-product-card>
+  </div>
+</div>

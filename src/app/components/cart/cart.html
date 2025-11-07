@@ -1,0 +1,51 @@
+<div class="cart-container">
+  <div class="cart-items">
+    <div *ngFor="let item of cartService.getCart()" class="cart-item">
+
+      <div class="item-info">
+        <h3>{{ item.product.title }}</h3>
+        <p>Size: Large</p>
+        <p>Color: White</p>
+        <strong class="price">${{ item.product.price }}</strong>
+      </div>
+
+      <div class="qty-box">
+        <button (click)="updateQty(item.product.id, item.quantity - 1)">−</button>
+        <span>{{ item.quantity }}</span>
+        <button (click)="updateQty(item.product.id, item.quantity + 1)">+</button>
+      </div>
+
+      <button class="remove-btn" (click)="remove(item.product.id)">🗑️</button>
+    </div>
+
+    <div *ngIf="cartService.getCart().length === 0" class="empty-msg">Your cart is empty 🛒</div>
+  </div>
+
+  <div class="summary-card">
+    <h2>Order Summary</h2>
+
+    <div class="sum-row">
+      <span>Subtotal</span>
+      <span>${{ cartService.getSubtotal() }}</span>
+    </div>
+
+    <div class="sum-row">
+      <span>Discount (-20%)</span>
+      <span class="discount"> - ${{ cartService.getDiscount() | number : '1.0-0' }} </span>
+    </div>
+
+    <div class="sum-row">
+      <span>Delivery Fee</span>
+      <span>${{ cartService.getDeliveryFee() }}</span>
+    </div>
+
+    <hr />
+
+    <div class="sum-row total">
+      <span>Total</span>
+      <span>${{ cartService.getTotal() | number : '1.0-0' }}</span>
+    </div>
+
+    <button class="checkout-btn">Go to Checkout →</button>
+  </div>
+</div>
